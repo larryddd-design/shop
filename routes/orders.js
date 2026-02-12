@@ -9,8 +9,8 @@ const {
 const upload = require("../middleware/upload");
 const auth = require("../middleware/auth");
 
-// Customer submits order (public)
-router.post("/", upload.single("proof"), createOrder);
+// Customer submits order (proof optional)
+router.post("/", upload.any(), createOrder); // ← .any() fixes the crash
 
 // Admin routes
 router.get("/", auth, getOrders);
